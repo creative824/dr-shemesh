@@ -143,6 +143,29 @@
     </div>
   </section>
 
+  <!-- Before & after -->
+  <section class="section ba" id="results" aria-labelledby="ba-title">
+    <div class="wrap">
+      <header class="section-head center">
+        <p class="eyebrow">מקרים מהמרפאה</p>
+        <h2 id="ba-title">לפני ואחרי</h2>
+        <p class="sub">גררו את הפס כדי לראות את השינוי.</p>
+      </header>
+      <div class="ba-stage">
+        <button class="car-btn ba-nav" type="button" data-step="-1" aria-label="המקרה הקודם"><svg aria-hidden="true"><use href="#i-chev-r"/></svg></button>
+        <div class="ba-frame" id="ba-frame" dir="ltr">
+          <img class="ba-img ba-after" id="ba-after" alt="">
+          <div class="ba-before-wrap" id="ba-before-wrap"><img class="ba-img ba-before" id="ba-before" alt=""></div>
+          <div class="ba-handle" id="ba-handle" aria-hidden="true"><span class="ba-knob"><svg><use href="#i-chev-l"/></svg><svg><use href="#i-chev-r"/></svg></span></div>
+          <input class="ba-range" id="ba-range" type="range" min="0" max="100" value="50" aria-label="השוואת לפני ואחרי: הזיזו כדי לחשוף">
+        </div>
+        <button class="car-btn ba-nav" type="button" data-step="1" aria-label="המקרה הבא"><svg aria-hidden="true"><use href="#i-chev-l"/></svg></button>
+      </div>
+      <p class="ba-count" id="ba-count" aria-live="polite"></p>
+      <div class="ba-thumbs" id="ba-thumbs" role="list"></div>
+    </div>
+  </section>
+
   <!-- Patient stories -->
   <section class="section stories" id="stories" aria-labelledby="stories-title">
     <div class="wrap">
@@ -203,6 +226,7 @@
       <ul class="tm-fit"></ul>
       <div class="tm-outro" id="tm-outro"></div>
       <p class="tm-note">ההתאמה לכל טיפול נקבעת בבדיקה אישית במרפאה.</p>
+      <div class="tm-jump-bar"><button class="btn btn-gold btn-block tm-jump" type="button">השאירו פרטים לגבי הטיפול</button></div>
       <form class="lead-form" data-lead-form novalidate>
         <h3 id="tm-form-title">רוצים לשמוע עוד?</h3>
         <input type="hidden" name="treatment" value="">

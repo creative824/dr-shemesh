@@ -115,14 +115,16 @@
   });
   function openTreatment(t, trigger) {
     $("#tm-title", tm).textContent = t.name;
-    var tag = $("#tm-tagline"); tag.textContent = t.tagline || ""; tag.hidden = !t.tagline;
+    var sub = t.subtitle || t.tagline;
+    var tag = $("#tm-tagline"); tag.textContent = sub || ""; tag.hidden = !sub;
     var desc = $("#tm-desc"); desc.textContent = "";
-    [].concat(t.desc || []).forEach(function (p) { desc.appendChild(el("p", { text: p })); });
+    [].concat(t.body || t.desc || []).forEach(function (p) { desc.appendChild(paragraph(p)); });
     $("#tm-fit-title").textContent = t.fitTitle || "למי זה עשוי להתאים";
     var outro = $("#tm-outro"); outro.textContent = "";
     [].concat(t.outro || []).forEach(function (p) { outro.appendChild(el("p", { text: p })); });
     outro.hidden = !t.outro;
-    $(".tm-note", tm).hidden = !!t.outro;
+    $(".tm-note", tm).hidden = !!(t.outro || t.body);
+    $("#tm-fit-title").hidden = !t.fit;
     $("#tm-form-title").textContent = t.formTitle || "רוצים לשמוע עוד?";
     var fit = $(".tm-fit", tm); fit.textContent = "";
     (t.fit || []).forEach(function (f) { fit.appendChild(el("li", { text: f })); });
@@ -132,8 +134,20 @@
     resetForm(form);
     form.elements.treatment.value = t.name;
     openDialog(tm, trigger);
-    $("#m-name", tm).focus({ preventScroll: true });
+    $(".modal-close", tm).focus({ preventScroll: true });
   }
+  // "**text**" alone = subheading; "**lead** rest" = bold lead-in
+  function paragraph(p) {
+    var m = /^\*\*(.+?)\*\*(.*)$/.exec(p);
+    if (!m) return el("p", { text: p });
+    if (!m[2].trim()) return el("h4", { class: "tm-sub", text: m[1] });
+    return el("p", { class: "tm-care" }, [el("strong", { text: m[1] }), m[2]]);
+  }
+  $(".tm-jump", tm).addEventListener("click", function () {
+    var f = $("form", tm);
+    f.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    setTimeout(function () { $("#m-name", tm).focus({ preventScroll: true }); }, 450);
+  });
 
   /* About */
   var about = S.about || {};
@@ -160,6 +174,46 @@
     if (S.heroVideo) playVideo(S.heroVideo, photos.hero, e.currentTarget);
     else document.getElementById("stories").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   });
+
+  /* Before & after slider */
+  var cases = S.beforeAfter || [];
+  if (!cases.length) { $("#results").hidden = true; } else {
+    var baFrame = $("#ba-frame"), baRange = $("#ba-range"), baWrap = $("#ba-before-wrap"), baHandle = $("#ba-handle");
+    var baThumbs = $("#ba-thumbs"), baIdx = 0;
+    var baSet = function (v) {
+      baWrap.style.clipPath = "inset(0 " + (100 - v) + "% 0 0)";
+      baHandle.style.left = v + "%";
+    };
+    var baShow = function (i, scrollThumb) {
+      baIdx = (i + cases.length) % cases.length;
+      var c = cases[baIdx];
+      $("#ba-after").src = c.after; $("#ba-after").alt = "אחרי הטיפול, מקרה " + (baIdx + 1);
+      $("#ba-before").src = c.before; $("#ba-before").alt = "לפני הטיפול, מקרה " + (baIdx + 1);
+      baRange.value = 50; baSet(50);
+      $("#ba-count").textContent = "מקרה " + (baIdx + 1) + " מתוך " + cases.length;
+      $$(".ba-thumb", baThumbs).forEach(function (t, j) { t.setAttribute("aria-current", j === baIdx ? "true" : "false"); });
+      var cur = $$(".ba-thumb", baThumbs)[baIdx];
+      if (cur && scrollThumb) baThumbs.scrollTo({ left: cur.offsetLeft - (baThumbs.clientWidth - cur.clientWidth) / 2, behavior: "smooth" });
+    };
+    cases.forEach(function (c, i) {
+      var t = el("button", { class: "ba-thumb", type: "button", role: "listitem", "aria-label": "מקרה " + (i + 1) }, [img(c.after, "")]);
+      t.addEventListener("click", function () { baShow(i, true); });
+      baThumbs.appendChild(t);
+    });
+    baRange.addEventListener("input", function () { baSet(Number(baRange.value)); });
+    $$(".ba-nav").forEach(function (b) { b.addEventListener("click", function () { baShow(baIdx - Number(b.getAttribute("data-step")), true); }); });
+    // Drag anywhere on the photo
+    var dragging = false;
+    var fromPointer = function (e) {
+      var r = baFrame.getBoundingClientRect();
+      var v = Math.max(0, Math.min(100, ((e.clientX - r.left) / r.width) * 100));
+      baRange.value = v; baSet(v);
+    };
+    baFrame.addEventListener("pointerdown", function (e) { dragging = true; baFrame.setPointerCapture(e.pointerId); fromPointer(e); });
+    baFrame.addEventListener("pointermove", function (e) { if (dragging) fromPointer(e); });
+    ["pointerup", "pointercancel"].forEach(function (ev) { baFrame.addEventListener(ev, function () { dragging = false; }); });
+    baShow(0, false);
+  }
 
   /* Patient stories carousel */
   var rail = $("#story-rail");
