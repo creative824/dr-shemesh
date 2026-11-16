@@ -7,6 +7,7 @@
 <meta name="description" content="מרפאת שיניים ואסתטיקה בבאר שבע בהובלת ד״ר הנרי שמש: שתלים דנטליים, השתלות עצם, הרמת סינוס, שיקום הפה, טיפולים משמרים, אסתטיקת שיניים ואסתטיקת פנים.">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preload" as="image" href="assets/hero.jpg" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800&display=swap">
@@ -45,7 +46,7 @@
 <header class="site-header" id="top">
   <div class="wrap header-row">
     <a class="brand" href="#top" aria-label="ד״ר הנרי שמש, לראש העמוד">
-      <img src="assets/logo.png" alt="ד״ר הנרי שמש, מרפאת שיניים ואסתטיקה" width="640" height="237">
+      <img src="assets/logo.png" alt="ד״ר הנרי שמש, מרפאת שיניים ואסתטיקה" width="351" height="130" fetchpriority="high">
     </a>
     <nav class="nav" id="nav" aria-label="ניווט ראשי">
       <a href="#top" class="active">בית</a>
@@ -154,8 +155,8 @@
       <div class="ba-stage">
         <button class="car-btn ba-nav" type="button" data-step="-1" aria-label="המקרה הקודם"><svg aria-hidden="true"><use href="#i-chev-r"/></svg></button>
         <div class="ba-frame" id="ba-frame" dir="ltr">
-          <img class="ba-img ba-after" id="ba-after" alt="">
-          <div class="ba-before-wrap" id="ba-before-wrap"><img class="ba-img ba-before" id="ba-before" alt=""></div>
+          <img class="ba-img ba-after" id="ba-after" alt="" loading="lazy" decoding="async">
+          <div class="ba-before-wrap" id="ba-before-wrap"><img class="ba-img ba-before" id="ba-before" alt="" loading="lazy" decoding="async"></div>
           <div class="ba-handle" id="ba-handle" aria-hidden="true"><span class="ba-knob"><svg><use href="#i-chev-l"/></svg><svg><use href="#i-chev-r"/></svg></span></div>
           <input class="ba-range" id="ba-range" type="range" min="0" max="100" value="50" aria-label="השוואת לפני ואחרי: הזיזו כדי לחשוף">
         </div>

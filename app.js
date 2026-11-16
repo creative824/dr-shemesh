@@ -50,7 +50,12 @@
 
   /* Photos */
   var photos = S.photos || {};
-  $$("[data-photo]").forEach(function (n) { var src = photos[n.getAttribute("data-photo")]; if (src) n.style.backgroundImage = "url('" + src + "')"; });
+  // The hero photo loads right away; the others only when the visitor scrolls near them
+  var setBg = function (n) { var src = photos[n.getAttribute("data-photo")]; if (src) n.style.backgroundImage = "url('" + src + "')"; };
+  var bgIo = "IntersectionObserver" in window ? new IntersectionObserver(function (en) {
+    en.forEach(function (e) { if (e.isIntersecting) { setBg(e.target); bgIo.unobserve(e.target); } });
+  }, { rootMargin: "400px 0px" }) : null;
+  $$("[data-photo]").forEach(function (n) { if (bgIo && n.getAttribute("data-photo") !== "hero") bgIo.observe(n); else setBg(n); });
   $$("[data-photo-img]").forEach(function (n) { var src = photos[n.getAttribute("data-photo-img")]; if (src) n.src = src; else n.parentNode.hidden = true; });
 
   /* Contact details */
@@ -196,7 +201,7 @@
       if (cur && scrollThumb) baThumbs.scrollTo({ left: cur.offsetLeft - (baThumbs.clientWidth - cur.clientWidth) / 2, behavior: "smooth" });
     };
     cases.forEach(function (c, i) {
-      var t = el("button", { class: "ba-thumb", type: "button", role: "listitem", "aria-label": "מקרה " + (i + 1) }, [img(c.after, "")]);
+      var t = el("button", { class: "ba-thumb", type: "button", role: "listitem", "aria-label": "מקרה " + (i + 1) }, [img(c.thumb || c.after, "")]);
       t.addEventListener("click", function () { baShow(i, true); });
       baThumbs.appendChild(t);
     });
@@ -225,11 +230,20 @@
           ? el("a", { class: "story-fb-link", href: s.facebook, target: "_blank", rel: "noopener" }, [
               el("span", { class: "story-play", "aria-hidden": "true" }), el("span", { text: "צפייה בסרטון בפייסבוק" })
             ])
-          : el("iframe", {
-              src: src, title: "סרטון מטופל " + (i + 1), loading: "lazy", scrolling: "no", allowfullscreen: "true",
-              allow: "autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-            })
+          : el("button", { class: "story-fb-link", type: "button", "aria-label": "הפעלת סרטון מטופל " + (i + 1) }, [
+              el("span", { class: "story-play", "aria-hidden": "true" }), el("span", { text: "סרטון מטופל " + (i + 1) })
+            ])
       ]));
+      if (!S.previewMode) {
+        var card = rail.lastChild;
+        card.firstChild.addEventListener("click", function () {
+          card.innerHTML = "";
+          card.appendChild(el("iframe", {
+            src: src.replace("&t=0", "&t=0&autoplay=true"), title: "סרטון מטופל " + (i + 1), scrolling: "no", allowfullscreen: "true",
+            allow: "autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+          }));
+        });
+      }
       return;
     }
     var b = el("button", { class: "story", type: "button", "aria-label": "סרטון מטופל " + (i + 1) + (s.quote ? ": " + s.quote : "") }, [
@@ -256,12 +270,20 @@
   /* What's new: Instagram's own profile embed (no account or API key), or a static grid */
   var feed = $("#insta-feed"), ig = S.instagram || {};
   if (ig.mode === "embed" && ig.username) {
-    feed.appendChild(el("div", { class: "ig-embed" }, [
-      el("iframe", {
+    // Instagram is heavy: add it only when the visitor is close to this section
+    var igBox = el("div", { class: "ig-embed" });
+    feed.appendChild(igBox);
+    var igLoad = function () {
+      if (igBox.firstChild) return;
+      igBox.appendChild(el("iframe", {
         src: "https://www.instagram.com/" + encodeURIComponent(ig.username) + "/embed/",
-        title: "הפוסטים האחרונים באינסטגרם של המרפאה", loading: "lazy", allowtransparency: "true", scrolling: "auto"
-      })
-    ]));
+        title: "הפוסטים האחרונים באינסטגרם של המרפאה", allowtransparency: "true", scrolling: "auto"
+      }));
+    };
+    if ("IntersectionObserver" in window) {
+      var igIo = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { igLoad(); igIo.disconnect(); } }, { rootMargin: "300px 0px" });
+      igIo.observe(igBox);
+    } else igLoad();
   } else {
     var ul = el("ul", { class: "posts" });
     (ig.fallback || []).forEach(function (p) {

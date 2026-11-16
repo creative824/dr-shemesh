@@ -145,7 +145,7 @@ window.SITE = {
   // לפני ואחרי: כל מקרה = תמונת "לפני" ותמונת "אחרי" באותו גודל
   beforeAfter: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(function (n) {
     var id = (n < 10 ? "0" : "") + n;
-    return { before: "assets/ba/case" + id + "-before.jpg", after: "assets/ba/case" + id + "-after.jpg" };
+    return { before: "assets/ba/case" + id + "-before.jpg", after: "assets/ba/case" + id + "-after.jpg", thumb: "assets/ba/thumbs/case" + id + "-after.jpg" };
   }),
 
   // מה חדש אצלנו: פיד אינסטגרם חי, בלי הרשמה ובלי חיבור חשבון.
