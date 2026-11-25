@@ -58,6 +58,16 @@
   $$("[data-photo]").forEach(function (n) { if (bgIo && n.getAttribute("data-photo") !== "hero") bgIo.observe(n); else setBg(n); });
   $$("[data-photo-img]").forEach(function (n) { var src = photos[n.getAttribute("data-photo-img")]; if (src) n.src = src; else n.parentNode.hidden = true; });
 
+  /* Quick contact buttons */
+  (function () {
+    var c = S.contact || {};
+    var wa = $("#qc-wa"), call = $("#qc-call");
+    if (c.whatsapp) wa.href = "https://wa.me/" + c.whatsapp + (c.whatsappText ? "?text=" + encodeURIComponent(c.whatsappText) : "");
+    else wa.hidden = true;
+    if (c.phone) call.href = "tel:" + c.phone.replace(/[^\d+]/g, "");
+    else call.hidden = true;
+  })();
+
   /* Contact details */
   var contact = S.contact || {};
   var TBD = { phone: "[טלפון, להשלמה]", address: "[כתובת, להשלמה]", hours: "[שעות פעילות, להשלמה]" };
@@ -143,6 +153,15 @@
   }
   // "**text**" alone = subheading; "**lead** rest" = bold lead-in
   function paragraph(p) {
+    if (p && p.gallery) {
+      var fig = el("figure", { class: "tm-gallery" }, [
+        el("div", { class: "tm-gallery-grid" }, p.gallery.map(function (src) {
+          return el("a", { href: src, target: "_blank", rel: "noopener" }, [img(src, p.caption || "")]);
+        })),
+        p.caption ? el("figcaption", { text: p.caption }) : null
+      ]);
+      return fig;
+    }
     var m = /^\*\*(.+?)\*\*(.*)$/.exec(p);
     if (!m) return el("p", { text: p });
     if (!m[2].trim()) return el("h4", { class: "tm-sub", text: m[1] });
@@ -189,11 +208,31 @@
       baWrap.style.clipPath = "inset(0 " + (100 - v) + "% 0 0)";
       baHandle.style.left = v + "%";
     };
+    // Load both photos of a case fully (downloaded and decoded) before showing it,
+    // so the slider never appears half-loaded or stuck
+    var baCache = {};
+    var baLoad = function (c) {
+      var key = c.before;
+      if (!baCache[key]) baCache[key] = Promise.all([c.before, c.after].map(function (src) {
+        var im = new Image(); im.src = src;
+        return im.decode ? im.decode().catch(function () {}) : new Promise(function (r) { im.onload = im.onerror = r; });
+      }));
+      return baCache[key];
+    };
+    var baReady = false;
     var baShow = function (i, scrollThumb) {
       baIdx = (i + cases.length) % cases.length;
-      var c = cases[baIdx];
-      $("#ba-after").src = c.after; $("#ba-after").alt = "אחרי הטיפול, מקרה " + (baIdx + 1);
-      $("#ba-before").src = c.before; $("#ba-before").alt = "לפני הטיפול, מקרה " + (baIdx + 1);
+      var c = cases[baIdx], my = baIdx;
+      if (baReady) {
+        baFrame.classList.add("loading");
+        baLoad(c).then(function () {
+          if (my !== baIdx) return;
+          $("#ba-after").src = c.after; $("#ba-after").alt = "אחרי הטיפול, מקרה " + (my + 1);
+          $("#ba-before").src = c.before; $("#ba-before").alt = "לפני הטיפול, מקרה " + (my + 1);
+          baFrame.classList.remove("loading");
+          if (cases[my + 1]) baLoad(cases[my + 1]);
+        });
+      }
       baRange.value = 50; baSet(50);
       $("#ba-count").textContent = "מקרה " + (baIdx + 1) + " מתוך " + cases.length;
       $$(".ba-thumb", baThumbs).forEach(function (t, j) { t.setAttribute("aria-current", j === baIdx ? "true" : "false"); });
@@ -218,6 +257,12 @@
     baFrame.addEventListener("pointermove", function (e) { if (dragging) fromPointer(e); });
     ["pointerup", "pointercancel"].forEach(function (ev) { baFrame.addEventListener(ev, function () { dragging = false; }); });
     baShow(0, false);
+    // Start loading the first cases well before the visitor reaches the section
+    var baStart = function () { if (baReady) return; baReady = true; baShow(baIdx, false); };
+    if ("IntersectionObserver" in window) {
+      var baIo = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { baStart(); baIo.disconnect(); } }, { rootMargin: "1200px 0px" });
+      baIo.observe($("#results"));
+    } else baStart();
   }
 
   /* Patient stories carousel */

@@ -33,6 +33,7 @@
   <symbol id="i-tooth" viewBox="0 0 24 24"><path d="M7.6 3.5C5 3.5 3.7 5.8 4.3 8.7c.5 2 1.8 2.9 2.2 4.6.4 1.6.6 4.8 1.8 5.7 1.2.8 1.8-1.9 2.3-4.1.3-1.1 2.5-1.1 2.8 0 .5 2.2 1.1 4.9 2.3 4.1 1.2-.9 1.4-4.1 1.8-5.7.4-1.7 1.7-2.6 2.2-4.6.6-2.9-.7-5.2-3.3-5.2-1.8 0-2.9 1.1-4.4 1.1S9.4 3.5 7.6 3.5Z"/></symbol>
   <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c.4-3.4 2.9-5.5 6-5.5s5.6 2.1 6 5.5"/><circle cx="16.8" cy="9" r="2.5"/><path d="M16.5 14c2.5 0 4.3 1.7 4.6 4.5"/></symbol>
   <symbol id="i-diamond" viewBox="0 0 24 24"><path d="M6.5 4h11l3.5 5-9 11L3 9l3.5-5Z"/><path d="M3 9h18M9.5 4 8 9l4 11 4-11-1.5-5"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.2 20.8l4.5-1.2A8.8 8.8 0 1 0 12 3.2Z"/><path class="fill" d="M9.1 7.6c.3-.3.8-.3 1 .1l1 1.9c.2.3.1.7-.2 1l-.6.6c.6 1.2 1.6 2.2 2.8 2.8l.6-.6c.3-.3.7-.3 1-.2l1.9 1c.4.2.4.7.1 1-1 1-2.4 1.3-3.7.6a9.3 9.3 0 0 1-4.5-4.5c-.7-1.3-.4-2.7.6-3.7Z"/></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 3.5h2.6l1.4 4-2 1.4a12 12 0 0 0 6.5 6.5l1.4-2 4 1.4v2.6c0 1.2-1 2.1-2.2 2A17 17 0 0 1 4.6 5.7c-.1-1.2.8-2.2 2-2.2Z"/></symbol>
   <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.4"/></symbol>
   <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
@@ -46,7 +47,7 @@
 <header class="site-header" id="top">
   <div class="wrap header-row">
     <a class="brand" href="#top" aria-label="ד״ר הנרי שמש, לראש העמוד">
-      <img src="assets/logo.png" alt="ד״ר הנרי שמש, מרפאת שיניים ואסתטיקה" width="351" height="130" fetchpriority="high">
+      <img src="assets/logo.svg" alt="ד״ר הנרי שמש, מרפאת שיניים ואסתטיקה" width="642" height="238" fetchpriority="high">
     </a>
     <nav class="nav" id="nav" aria-label="ניווט ראשי">
       <a href="#top" class="active">בית</a>
@@ -73,7 +74,7 @@
     <div class="wrap hero-inner">
       <div class="hero-copy">
         <h1>חיוך בריא<br>מראה טבעי<br>ביטחון אמיתי</h1>
-        <p class="hero-name">ד״ר הנרי שמש</p>
+        <p class="hero-name"><span>ד״ר הנרי שמש</span></p>
         <p class="hero-lede">מרפאת שיניים ואסתטיקה מתקדמת<br>עם יחס אישי ותוצאות שמדברות בעד עצמן</p>
         <div class="hero-actions">
           <button class="btn btn-gold btn-lg" type="button" data-book>
@@ -155,8 +156,9 @@
       <div class="ba-stage">
         <button class="car-btn ba-nav" type="button" data-step="-1" aria-label="המקרה הקודם"><svg aria-hidden="true"><use href="#i-chev-r"/></svg></button>
         <div class="ba-frame" id="ba-frame" dir="ltr">
-          <img class="ba-img ba-after" id="ba-after" alt="" loading="lazy" decoding="async">
-          <div class="ba-before-wrap" id="ba-before-wrap"><img class="ba-img ba-before" id="ba-before" alt="" loading="lazy" decoding="async"></div>
+          <img class="ba-img ba-after" id="ba-after" alt="">
+          <div class="ba-before-wrap" id="ba-before-wrap"><img class="ba-img ba-before" id="ba-before" alt=""></div>
+          <span class="ba-tag ba-tag-before" aria-hidden="true">לפני</span><span class="ba-tag ba-tag-after" aria-hidden="true">אחרי</span>
           <div class="ba-handle" id="ba-handle" aria-hidden="true"><span class="ba-knob"><svg><use href="#i-chev-l"/></svg><svg><use href="#i-chev-r"/></svg></span></div>
           <input class="ba-range" id="ba-range" type="range" min="0" max="100" value="50" aria-label="השוואת לפני ואחרי: הזיזו כדי לחשוף">
         </div>
@@ -214,6 +216,12 @@
 </footer>
 
 <!-- Treatment modal -->
+<!-- Quick contact: WhatsApp and call -->
+<div class="quick-contact" aria-label="יצירת קשר מהירה">
+  <a class="qc qc-wa" id="qc-wa" href="#" target="_blank" rel="noopener" aria-label="שליחת הודעת וואטסאפ"><svg aria-hidden="true"><use href="#i-wa"/></svg><span class="qc-tip">וואטסאפ</span></a>
+  <a class="qc qc-call" id="qc-call" href="#" aria-label="התקשרו אלינו"><svg aria-hidden="true"><use href="#i-phone"/></svg><span class="qc-tip">התקשרו</span></a>
+</div>
+
 <dialog class="modal" id="treatment-modal" aria-labelledby="tm-title">
   <div class="modal-inner">
     <button class="modal-close" type="button" data-close aria-label="סגירה">×</button>
