@@ -61,11 +61,15 @@
   /* Quick contact buttons */
   (function () {
     var c = S.contact || {};
-    var wa = $("#qc-wa"), call = $("#qc-call");
-    if (c.whatsapp) wa.href = "https://wa.me/" + c.whatsapp + (c.whatsappText ? "?text=" + encodeURIComponent(c.whatsappText) : "");
-    else wa.hidden = true;
-    if (c.phone) call.href = "tel:" + c.phone.replace(/[^\d+]/g, "");
-    else call.hidden = true;
+    $$("[data-wa]").forEach(function (wa) {
+      if (c.whatsapp) wa.href = "https://wa.me/" + c.whatsapp + (c.whatsappText ? "?text=" + encodeURIComponent(c.whatsappText) : "");
+      else wa.hidden = true;
+    });
+    $$("[data-call]").forEach(function (call) {
+      if (c.phone) call.href = "tel:" + c.phone.replace(/[^\d+]/g, "");
+      else call.hidden = true;
+    });
+    $$("[data-field='phone-text']").forEach(function (n) { n.textContent = c.phone || ""; n.dir = "ltr"; });
   })();
 
   /* Contact details */
