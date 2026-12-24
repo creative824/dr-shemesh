@@ -84,9 +84,6 @@
           <button class="btn btn-gold btn-lg" type="button" data-book>
             <svg class="ico" aria-hidden="true"><use href="#i-cal"/></svg>קביעת תור
           </button>
-          <button class="play-link" type="button" id="hero-video-btn">
-            <svg class="play-ico" aria-hidden="true"><use href="#i-play"/></svg>צפו בסרטון קצר
-          </button>
         </div>
         <ul class="features">
           <li><svg aria-hidden="true"><use href="#i-tooth"/></svg>תוצאות אסתטיות<br>וטבעיות</li>
@@ -215,6 +212,7 @@
 <footer class="site-footer">
   <div class="wrap footer-row">
     <span>© <span id="year"></span> ד״ר הנרי שמש · מרפאת שיניים ואסתטיקה · באר שבע</span>
+    <span class="footer-links"><button class="link-btn" type="button" data-open-modal="privacy-modal">מדיניות פרטיות</button> · <button class="link-btn" type="button" data-open-modal="a11y-modal">הצהרת נגישות</button></span>
     <a href="#top">חזרה למעלה ↑</a>
   </div>
 </footer>
@@ -251,6 +249,7 @@
         <div class="field"><label for="m-msg">הודעה <span class="opt">(לא חובה)</span></label><textarea id="m-msg" name="message" rows="2"></textarea></div>
         <button class="btn btn-gold btn-block" type="submit">חזרו אליי לגבי הטיפול</button>
         <p class="privacy">הפרטים ישמשו רק לחזרה אליכם בנוגע לטיפול שבחרתם.</p>
+        <p class="privacy">בשליחת הטופס אני מאשר/ת את <button class="link-btn" type="button" data-open-modal="privacy-modal">מדיניות הפרטיות</button> ופנייה חזרה מהמרפאה.</p>
         <p class="status" role="status" aria-live="polite"></p>
       </form>
     </div>
@@ -273,6 +272,7 @@
         <div class="field"><label for="b-msg">הודעה <span class="opt">(לא חובה)</span></label><textarea id="b-msg" name="message" rows="3"></textarea></div>
         <button class="btn btn-gold btn-block" type="submit">חזרו אליי לקביעת תור</button>
         <p class="privacy">הפרטים ישמשו רק לחזרה אליכם בנוגע לפנייה.</p>
+        <p class="privacy">בשליחת הטופס אני מאשר/ת את <button class="link-btn" type="button" data-open-modal="privacy-modal">מדיניות הפרטיות</button> ופנייה חזרה מהמרפאה.</p>
         <p class="status" role="status" aria-live="polite"></p>
       </form>
     </div>
@@ -303,6 +303,53 @@
     <div class="video-empty" id="video-empty">
       <img id="video-poster" alt="">
       <p>הסרטון יעלה בקרוב</p>
+    </div>
+  </div>
+</dialog>
+
+<!-- Privacy modal -->
+<dialog class="modal modal-sm" id="privacy-modal" aria-labelledby="pm-title">
+  <div class="modal-inner">
+    <button class="modal-close" type="button" data-close aria-label="סגירה">×</button>
+    <div class="modal-body legal">
+      <p class="eyebrow eyebrow-start">מידע משפטי</p>
+      <h2 id="pm-title">מדיניות פרטיות</h2>
+      <h3>איזה מידע נאסף</h3>
+      <p>בטפסי האתר אנו אוספים שם, מספר טלפון והטיפול שבחרתם, וכן הודעה חופשית אם בחרתם לכתוב אחת.</p>
+      <h3>למה המידע משמש</h3>
+      <p>המידע משמש אך ורק כדי שהמרפאה תחזור אליכם בנוגע לתיאום תור או לפנייה שלכם.</p>
+      <h3>העברה לצדדים שלישיים</h3>
+      <p>איננו מוכרים את המידע ואיננו מעבירים אותו לצדדים שלישיים, מלבד ספקי שירות שנדרשים כדי להפעיל את האתר ואת קבלת הפניות.</p>
+      <h3>שמירת המידע</h3>
+      <p>המידע נשמר רק כל עוד הוא נדרש לצורך הטיפול בפנייתכם.</p>
+      <h3>הזכות לעיין, לתקן ולמחוק</h3>
+      <p>זכותכם לבקש לעיין במידע שנשמר עליכם, לתקן אותו או למחוק אותו. אפשר לפנות אלינו בטלפון <a href="tel:0508686679" dir="ltr">050-8686679</a>.</p>
+      <h3>עוגיות ותוכן חיצוני</h3>
+      <p>האתר טוען גופנים משירות Google Fonts, ומציג תוכן מוטמע מפייסבוק ומאינסטגרם. שירותים אלה מופעלים על ידי חברות חיצוניות והן עשויות לאסוף מידע על הגלישה שלכם ולהשתמש בעוגיות, בהתאם למדיניות הפרטיות שלהן.</p>
+    </div>
+  </div>
+</dialog>
+
+<!-- Accessibility modal -->
+<dialog class="modal modal-sm" id="a11y-modal" aria-labelledby="ax-title">
+  <div class="modal-inner">
+    <button class="modal-close" type="button" data-close aria-label="סגירה">×</button>
+    <div class="modal-body legal">
+      <p class="eyebrow eyebrow-start">מידע משפטי</p>
+      <h2 id="ax-title">הצהרת נגישות</h2>
+      <p>אנו שואפים לאפשר לכל אדם, כולל אנשים עם מוגבלות, להשתמש באתר בנוחות ובעצמאות. האתר פועל להתאמה לתקן הישראלי ת״י 5568 ולהנחיות WCAG 2.1 ברמה AA, בהתאם לתקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות).</p>
+      <h3>התאמות באתר</h3>
+      <ul>
+        <li>ניווט מלא באמצעות המקלדת</li>
+        <li>קישור דילוג לתוכן הראשי</li>
+        <li>טקסט חלופי לתמונות</li>
+        <li>התחשבות בהעדפת צמצום תנועה של מערכת ההפעלה</li>
+      </ul>
+      <h3>מגבלות ידועות</h3>
+      <p>ייתכן שחלק מהטקסטים אינם עומדים ביחס ניגודיות מספק. תוכן צד שלישי מוטמע, כגון סרטונים ותוכן מאינסטגרם, אינו בשליטתנו ועשוי שלא להיות נגיש במלואו.</p>
+      <h3>רכז נגישות ופניות</h3>
+      <p>נתקלתם בקושי? נשמח לשמוע ולסייע.<br>רכז הנגישות: צוות המרפאה<br>טלפון: <a href="tel:0508686679" dir="ltr">050-8686679</a><br>כתובת: יאיר אברהם שטרן 28, באר שבע</p>
+      <p class="tm-note">עודכן לאחרונה: דצמבר 2026</p>
     </div>
   </div>
 </dialog>

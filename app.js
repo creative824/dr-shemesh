@@ -198,9 +198,13 @@
     openDialog(vm, trigger);
     if (src) { var p = player.play(); if (p && p.catch) p.catch(function () {}); }
   }
-  $("#hero-video-btn").addEventListener("click", function (e) {
-    if (S.heroVideo) playVideo(S.heroVideo, photos.hero, e.currentTarget);
-    else document.getElementById("stories").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+
+  /* Legal modals (privacy, accessibility) */
+  $$("[data-open-modal]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var d = document.getElementById(b.getAttribute("data-open-modal"));
+      if (d) openDialog(d, b);
+    });
   });
 
   /* Before & after slider */
@@ -249,7 +253,7 @@
       baThumbs.appendChild(t);
     });
     baRange.addEventListener("input", function () { baSet(Number(baRange.value)); });
-    $$(".ba-nav").forEach(function (b) { b.addEventListener("click", function () { baShow(baIdx - Number(b.getAttribute("data-step")), true); }); });
+    $$(".ba-nav").forEach(function (b) { b.addEventListener("click", function () { baShow(baIdx + Number(b.getAttribute("data-step")), true); }); });
     // Drag anywhere on the photo
     var dragging = false;
     var fromPointer = function (e) {
