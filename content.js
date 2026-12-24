@@ -4,8 +4,8 @@
   טקסטים שמסומנים DUMMY הם טקסטי דמה מהמוקאפ ויש להחליף אותם בתוכן אמיתי ומאושר לפני עלייה לאוויר.
 */
 window.SITE = {
-  // כתובת לשליחת טפסים (למשל Formspree). ריק = מצב תצוגה מקדימה, לא נשלח.
-  formEndpoint: "",
+  // כתובת לשליחת טפסים (למשל Formspree). Google Apps Script שמעביר את הליד לגיליון הלידים של המרפאה.
+  formEndpoint: "https://script.google.com/macros/s/AKfycbym_xyaYSqCKc2jSbOquAnSxqkX5tZBa_2NA3px513PhdwfohRTd-MD37tzGPsXoBGx/exec",
 
   contact: {
     phone: "050-8686679",

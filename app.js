@@ -397,12 +397,12 @@
         btn.disabled = false;
       };
       var fail = function () { st.className = "status bad"; st.textContent = "השליחה לא הצליחה. נסו שוב בעוד רגע או התקשרו אלינו."; btn.disabled = false; };
-      if (!S.formEndpoint) {
-        setTimeout(function () { done(); st.textContent += " (תצוגה מקדימה: הטופס עדיין לא מחובר, ולכן הפרטים לא נשלחו.)"; }, 400);
-        return;
-      }
-      fetch(S.formEndpoint, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(data) })
-        .then(function (r) { if (r.ok) done(); else fail(); }).catch(fail);
+      if (!S.formEndpoint) { fail(); return; }
+      // Apps Script web apps do not answer CORS preflight: send JSON as text/plain (a "simple" request)
+      fetch(S.formEndpoint, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(data) })
+        .then(function (r) { return r.json(); })
+        .then(function (j) { if (j && j.ok) done(); else fail(); })
+        .catch(fail);
     });
   });
 
