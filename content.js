@@ -219,12 +219,12 @@ window.SITE = {
   // מטופלים מספרים: רילסים מעמוד הפייסבוק של המרפאה, מוטמעים בנגן הרשמי של פייסבוק.
   // אפשר גם סרטון מקומי: { video: "assets/x.mp4", poster: "assets/x.jpg", quote: "..." }
   stories: [
-    { facebook: "https://www.facebook.com/reel/1334505418748533" },
-    { facebook: "https://www.facebook.com/reel/830000096649061" },
-    { facebook: "https://www.facebook.com/reel/1393381352389272" },
-    { facebook: "https://www.facebook.com/reel/274579841888202" },
-    { facebook: "https://www.facebook.com/reel/670847751108454" },
-    { facebook: "https://www.facebook.com/reel/220585050866355" },
-    { facebook: "https://www.facebook.com/reel/838283705643492" }
+    { facebook: "https://www.facebook.com/reel/1334505418748533", poster: "assets/story-1.jpg" },
+    { facebook: "https://www.facebook.com/reel/830000096649061", poster: "assets/story-2.jpg" },
+    { facebook: "https://www.facebook.com/reel/1393381352389272", poster: "assets/story-3.jpg" },
+    { facebook: "https://www.facebook.com/reel/274579841888202", poster: "assets/story-4.jpg" },
+    { facebook: "https://www.facebook.com/reel/670847751108454", poster: "assets/story-5.jpg" },
+    { facebook: "https://www.facebook.com/reel/220585050866355", poster: "assets/story-6.jpg" },
+    { facebook: "https://www.facebook.com/reel/838283705643492", poster: "assets/story-7.jpg" }
   ]
 };

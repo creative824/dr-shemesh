@@ -278,6 +278,11 @@ svg .fill { fill: currentColor; stroke: none; }
 .story-fb { position: relative; aspect-ratio: 9 / 16; max-width: 100%; border-radius: 10px; overflow: hidden; background: var(--navy-deep); box-shadow: var(--shadow); cursor: default; }
 .story-fb .story-play { width: 64px; height: 64px; background: rgba(255, 255, 255, .18); }
 .story-fb-link:hover .story-play { background: rgba(255, 255, 255, .32); transform: translate(-50%, -50%) scale(1.08); }
+.story-fb-link.has-poster { background: var(--navy-deep); }
+.story-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.story-fb-link.has-poster::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0, 0, 0, .55) 0%, rgba(0, 0, 0, 0) 45%); pointer-events: none; }
+.story-fb-link.has-poster > span { position: relative; z-index: 1; }
+.story-fb-link.has-poster .story-play { position: absolute; z-index: 1; }
 .story-fb iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .story-fb-link { border: 0; width: 100%; cursor: pointer; font-family: inherit; background: linear-gradient(160deg, var(--gold) 0%, var(--navy-deep) 100%);
    position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding: 1.2rem; color: #fff; text-decoration: none; font-size: .9rem; }

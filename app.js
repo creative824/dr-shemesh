@@ -275,16 +275,17 @@
 
   /* Patient stories carousel */
   var rail = $("#story-rail");
+  function storyPoster(s) { return s.poster ? el("img", { class: "story-poster", src: s.poster, alt: "", loading: "lazy", decoding: "async" }) : document.createTextNode(""); }
   (S.stories || []).forEach(function (s, i) {
     if (s.facebook) {
       var src = "https://www.facebook.com/plugins/video.php?href=" + encodeURIComponent(s.facebook) + "&show_text=false&width=320&t=0";
       rail.appendChild(el("div", { class: "story story-fb" }, [
         S.previewMode
-          ? el("a", { class: "story-fb-link", href: s.facebook, target: "_blank", rel: "noopener" }, [
-              el("span", { class: "story-play", "aria-hidden": "true" }), el("span", { text: "צפייה בסרטון בפייסבוק" })
+          ? el("a", { class: "story-fb-link" + (s.poster ? " has-poster" : ""), href: s.facebook, target: "_blank", rel: "noopener" }, [
+              storyPoster(s), el("span", { class: "story-play", "aria-hidden": "true" }), el("span", { text: "צפייה בסרטון בפייסבוק" })
             ])
-          : el("button", { class: "story-fb-link", type: "button", "aria-label": "הפעלת סרטון מטופל " + (i + 1) }, [
-              el("span", { class: "story-play", "aria-hidden": "true" }), el("span", { text: "סרטון מטופל " + (i + 1) })
+          : el("button", { class: "story-fb-link" + (s.poster ? " has-poster" : ""), type: "button", "aria-label": "הפעלת סרטון מטופל " + (i + 1) }, [
+              storyPoster(s), el("span", { class: "story-play", "aria-hidden": "true" }), el("span", { text: "סרטון מטופל " + (i + 1) })
             ])
       ]));
       if (!S.previewMode) {
